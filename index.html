@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TePi est 2017 — Rumah Harum</title>
+<meta name="description" content="TePi est 2017 — rumah produksi parfum artisanal dari Pontianak, Kalimantan Barat. Diracik mandiri sejak 2017, diproduksi berbasis batch dengan sistem mutu yang terdokumentasi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo-header.png">
+<style>
+  :root{
+    --paper:#ffffff;
+    --paper-alt:#FAFAF8;
+    --ink:#201F1C;
+    --ink-soft:#6B6963;
+    --ink-faint:#9C9A93;
+    --line:#E5E2DA;
+    --accent:#808080;
+    --accent-soft:#E4E4E4;
+    --max:1120px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  img{max-width:100%; display:block;}
+
+  a{color:inherit; text-decoration:none;}
+
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  h1,h2,h3{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    line-height:1.15;
+    letter-spacing:0.01em;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--accent);
+    display:inline-block;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:14px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Cormorant Garamond', serif;
+    font-size:20px;
+    font-weight:600;
+  }
+  .nav .brand img{height:30px; width:auto;}
+  .nav ul{
+    list-style:none;
+    display:flex;
+    gap:28px;
+  }
+  .nav ul a{
+    font-size:13px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--ink-soft);
+    transition:color .2s;
+  }
+  .nav ul a:hover{color:var(--accent);}
+  .nav-toggle{display:none;}
+
+  @media (max-width:640px){
+    .nav ul{gap:16px;}
+    .nav ul a{font-size:11px;}
+    .nav .brand span{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:80px 24px 60px;
+    text-align:center;
+    position:relative;
+  }
+  .hero .logo-mark{
+    max-width:420px;
+    width:80%;
+    margin:0 auto 28px;
+  }
+  .hero p.lede{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:clamp(18px,2.6vw,24px);
+    color:var(--ink-soft);
+    max-width:520px;
+    margin:0 auto 6px;
+  }
+  .hero .loc{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin-top:14px;
+  }
+  .scroll-hint{
+    margin-top:48px;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:22px;
+    color:var(--accent);
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+  }
+  .scroll-hint svg{width:14px; height:22px; animation:bob 1.8s ease-in-out infinite;}
+  @keyframes bob{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(6px);}
+  }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:88px 0;}
+  section.alt{background:var(--paper-alt);}
+  .section-head{
+    max-width:640px;
+    margin-bottom:48px;
+  }
+  .section-head h2{
+    font-size:clamp(30px,4vw,42px);
+    margin-top:14px;
+  }
+  .section-head p{
+    color:var(--ink-soft);
+    margin-top:14px;
+    font-size:16px;
+  }
+
+  /* ---------- TENTANG ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:56px;
+    align-items:start;
+  }
+  .about-grid p{
+    margin-bottom:16px;
+    color:var(--ink);
+  }
+  .founder-card{
+    border:1px solid var(--line);
+    padding:28px;
+    background:var(--paper);
+  }
+  .founder-card .eyebrow{margin-bottom:14px;}
+  .founder-card .name{
+    font-family:'Cormorant Garamond', serif;
+    font-size:22px;
+    font-style:italic;
+  }
+  .founder-card .role{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+  .founder-card .divider{
+    height:1px;
+    background:var(--line);
+    margin:20px 0;
+  }
+  .founder-card ul{list-style:none;}
+  .founder-card li{
+    font-size:14px;
+    color:var(--ink-soft);
+    padding:6px 0;
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px dashed var(--line);
+  }
+  .founder-card li:last-child{border-bottom:none;}
+  .founder-card li span:last-child{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--ink);
+    font-size:13px;
+  }
+
+  @media (max-width:820px){
+    .about-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- FILOSOFI ---------- */
+  .principles{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .principle{
+    background:var(--paper);
+    padding:32px 26px;
+  }
+  .principle .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--accent);
+  }
+  .principle h3{
+    font-size:22px;
+    margin:10px 0 10px;
+    font-weight:600;
+  }
+  .principle p{
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+  @media (max-width:820px){
+    .principles{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:560px){
+    .principles{grid-template-columns:1fr;}
+  }
+
+  /* ---------- PROSES ---------- */
+  .badges{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:56px;
+  }
+  .badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.03em;
+    border:1px solid var(--line);
+    padding:9px 16px;
+    color:var(--ink-soft);
+    background:var(--paper);
+  }
+  .badge b{color:var(--ink); font-weight:600;}
+
+  .timeline{
+    position:relative;
+    padding-left:28px;
+    border-left:1px dashed var(--ink-faint);
+  }
+  .tl-step{
+    position:relative;
+    padding-bottom:36px;
+  }
+  .tl-step:last-child{padding-bottom:0;}
+  .tl-step::before{
+    content:"";
+    position:absolute;
+    left:-33px;
+    top:4px;
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:var(--paper);
+    border:2px solid var(--accent);
+  }
+  .tl-step .tl-title{
+    font-family:'Cormorant Garamond', serif;
+    font-size:21px;
+    font-weight:600;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .tl-step .tl-title .tl-code{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--accent);
+    font-weight:400;
+  }
+  .tl-step p{
+    color:var(--ink-soft);
+    font-size:14.5px;
+    margin-top:6px;
+    max-width:520px;
+  }
+  .tl-step .tag-highlight{
+    display:inline-block;
+    margin-top:8px;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:20px;
+    color:var(--accent);
+  }
+
+  /* ---------- UKURAN ---------- */
+  .size-wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+    align-items:center;
+  }
+  .bottle-figure{
+    position:relative;
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    padding:20px 20px 46px;
+  }
+  .bottle-figure img{margin:0 auto;}
+  .size-ticks{
+    display:flex;
+    justify-content:space-around;
+    margin-top:10px;
+  }
+  .size-tick{
+    text-align:center;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:21px;
+    color:var(--accent);
+  }
+  .size-tick .line{
+    width:1px;
+    height:14px;
+    background:var(--accent);
+    margin:0 auto 4px;
+    opacity:0.6;
+  }
+  .size-facts h3{font-size:26px; margin-bottom:18px;}
+  .fact-row{
+    display:flex;
+    gap:16px;
+    padding:16px 0;
+    border-top:1px solid var(--line);
+  }
+  .fact-row:last-child{border-bottom:1px solid var(--line);}
+  .fact-row .fact-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    width:120px;
+    flex-shrink:0;
+    padding-top:2px;
+  }
+  .fact-row p{font-size:14.5px; color:var(--ink-soft);}
+
+  @media (max-width:820px){
+    .size-wrap{grid-template-columns:1fr;}
+  }
+
+  /* ---------- PRODUK ---------- */
+  .product-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(280px,1fr));
+    gap:18px;
+  }
+  .product-card{
+    border:1px solid var(--line);
+    padding:24px;
+    background:var(--paper);
+    transition:border-color .2s, transform .2s;
+  }
+  .product-card:hover{
+    border-color:var(--accent);
+    transform:translateY(-3px);
+  }
+  .pc-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:14px;
+  }
+  .pc-code{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--paper);
+    background:var(--ink);
+    padding:3px 8px;
+  }
+  .pc-cat{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    color:var(--accent);
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    text-align:right;
+  }
+  .product-card h3{
+    font-size:24px;
+    margin-bottom:10px;
+    font-weight:600;
+  }
+  .product-card p.desc{
+    font-size:14px;
+    color:var(--ink-soft);
+    margin-bottom:14px;
+  }
+  .notes{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .notes span{
+    font-size:11px;
+    font-family:'Inter',sans-serif;
+    color:var(--ink-soft);
+    border:1px dashed var(--line);
+    padding:4px 9px;
+  }
+
+  /* ---------- KONTAK / FOOTER ---------- */
+  footer{
+    background:var(--ink);
+    color:#EFEDE7;
+    padding:72px 0 32px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr 1fr;
+    gap:48px;
+    margin-bottom:56px;
+  }
+  footer .brand-line{
+    font-family:'Cormorant Garamond', serif;
+    font-size:30px;
+    font-style:italic;
+    margin-bottom:14px;
+  }
+  footer p{
+    color:#B8B5AC;
+    font-size:14px;
+    max-width:320px;
+  }
+  footer h4{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:#8C8A82;
+    margin-bottom:16px;
+  }
+  footer ul{list-style:none;}
+  footer li{margin-bottom:10px;}
+  footer a{
+    color:#EFEDE7;
+    font-size:14.5px;
+    transition:color .2s;
+  }
+  footer a:hover{color:var(--accent);}
+  .footer-bottom{
+    border-top:1px solid #3A3833;
+    padding-top:24px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:#8C8A82;
+  }
+  @media (max-width:720px){
+    .footer-grid{grid-template-columns:1fr; gap:32px;}
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="#" class="brand"><img src="assets/logo-header.png" alt="TePi est 2017"><span>TePi est 2017</span></a>
+    <ul>
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#proses">Proses</a></li>
+      <li><a href="#produk">Produk</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <img src="assets/logo-hero.png" alt="TePi est 2017 — Rumah Harum" class="logo-mark">
+    <p class="lede">Rumah produksi parfum artisanal — diracik mandiri, diproduksi berbasis batch, sejak 2017.</p>
+    <div class="loc">Pontianak · Kalimantan Barat · Indonesia</div>
+    <div class="scroll-hint">
+      lihat lebih lanjut
+      <svg viewBox="0 0 14 22" fill="none"><path d="M7 1V21M7 21L1 15M7 21L13 15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+</section>
+
+<section id="tentang">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Tentang Kami</span>
+      <h2>Dimulai dari rasa ingin tahu,<br>dijalankan dengan proses.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>TePi est 2017 berawal dari ketertarikan sederhana pada dunia parfum — rasa penasaran tentang bagaimana sebuah aroma bisa dibentuk. Perjalanan dimulai dengan belajar mandiri: memahami karakter bahan, cara meracik, hingga menjual parfum produksi pihak lain untuk mengenal pasar lebih dekat.</p>
+        <p>Dari pengalaman itu, arah usaha perlahan bergeser — dari sekadar berdagang menjadi mengembangkan formulasi sendiri. Bukan proses yang instan, tapi dibangun bertahap lewat belajar, mencoba, mengevaluasi, dan menyempurnakan berulang kali.</p>
+        <p>Hasilnya adalah TePi hari ini: rumah produksi kecil yang percaya bahwa parfum yang baik lahir dari proses yang baik — bukan kebetulan. Setiap batch diracik, didokumentasikan, dan dievaluasi dengan cara yang sama, setiap kali.</p>
+      </div>
+      <div class="founder-card reveal">
+        <span class="eyebrow">Pemilik Usaha</span>
+        <div class="name">Sharifa Iin Yan AlQadri</div>
+        <div class="role">(Indrawati) — Pemilik &amp; Pengelola</div>
+        <div class="divider"></div>
+        <ul>
+          <li><span>Didirikan</span><span>2017</span></li>
+          <li><span>Lokasi</span><span>Pontianak, Kalbar</span></li>
+          <li><span>Model</span><span>Usaha Perseorangan</span></li>
+          <li><span>Sistem Produksi</span><span>Berbasis Batch</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Filosofi</span>
+      <h2>Enam prinsip yang menjadi dasar setiap keputusan.</h2>
+      <p>TePi percaya proses yang konsisten dan terdokumentasi akan menghasilkan produk yang bisa dipercaya — bukan hanya sekali baik, tapi baik secara berulang.</p>
+    </div>
+    <div class="principles reveal">
+      <div class="principle">
+        <div class="num">01</div>
+        <h3>Integritas</h3>
+        <p>Menyampaikan informasi produk sesuai kondisi yang sebenarnya, tanpa berlebihan.</p>
+      </div>
+      <div class="principle">
+        <div class="num">02</div>
+        <h3>Konsistensi</h3>
+        <p>Menjalankan proses yang sama, dengan standar yang sama, setiap batch produksi.</p>
+      </div>
+      <div class="principle">
+        <div class="num">03</div>
+        <h3>Dokumentasi</h3>
+        <p>Mencatat setiap tahapan agar prosesnya bisa ditelusuri kembali kapan saja.</p>
+      </div>
+      <div class="principle">
+        <div class="num">04</div>
+        <h3>Evaluasi</h3>
+        <p>Meninjau hasil setiap batch sebagai dasar keputusan untuk batch berikutnya.</p>
+      </div>
+      <div class="principle">
+        <div class="num">05</div>
+        <h3>Tanggung Jawab</h3>
+        <p>Menjalankan usaha sesuai kapasitas dan kemampuan yang benar-benar dimiliki.</p>
+      </div>
+      <div class="principle">
+        <div class="num">06</div>
+        <h3>Perbaikan Berkelanjutan</h3>
+        <p>Menyempurnakan proses berdasarkan pengalaman, data, dan evaluasi nyata.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proses">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Proses &amp; Mutu</span>
+      <h2>Setiap batch melewati jalur yang sama, tanpa jalan pintas.</h2>
+    </div>
+
+    <div class="badges reveal">
+      <div class="badge"><b>Consistency</b> Before Expansion</div>
+      <div class="badge"><b>Quality</b> Before Release</div>
+      <div class="badge"><b>Documentation</b> Before Claim</div>
+      <div class="badge"><b>Compliance</b> Before Promotion</div>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="tl-step">
+        <div class="tl-title"><span class="tl-code">01</span>Formulasi &amp; Pencampuran</div>
+        <p>Bahan diperiksa dan dicampur sesuai formulasi internal yang telah dikembangkan melalui proses evaluasi bertahap.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-title"><span class="tl-code">02</span>Maserasi</div>
+        <p>Setiap batch diistirahatkan sekurang-kurangnya empat minggu agar karakter aromanya stabil sebelum lanjut ke tahap berikutnya.</p>
+        <span class="tag-highlight">min. 4 minggu →</span>
+      </div>
+      <div class="tl-step">
+        <div class="tl-title"><span class="tl-code">03</span>Evaluasi Mutu</div>
+        <p>Batch diperiksa berdasarkan parameter internal sebelum dinyatakan layak untuk dibotolkan.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-title"><span class="tl-code">04</span>Pembotolan &amp; Pelabelan</div>
+        <p>Batch yang lolos evaluasi dipindahkan ke kemasan jual dan diberi identitas sesuai sistem pelabelan.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-title"><span class="tl-code">05</span>Penyimpanan &amp; Distribusi</div>
+        <p>Produk disimpan dalam kondisi sesuai hingga siap didistribusikan ke pelanggan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="ukuran">
+  <div class="wrap">
+    <div class="size-wrap">
+      <div class="bottle-figure reveal">
+        <img src="assets/bottles-hero.jpg" alt="Tiga ukuran botol TePi: 20 mL, 30 mL, 50 mL">
+        <div class="size-ticks">
+          <div class="size-tick"><div class="line"></div>20 mL</div>
+          <div class="size-tick"><div class="line"></div>30 mL</div>
+          <div class="size-tick"><div class="line"></div>50 mL</div>
+        </div>
+      </div>
+      <div class="size-facts reveal">
+        <span class="eyebrow">Ketersediaan</span>
+        <h3>Tiga ukuran, satu standar mutu yang sama.</h3>
+        <div class="fact-row">
+          <div class="fact-label">Ukuran</div>
+          <p>Tersedia dalam 20 mL, 30 mL, dan 50 mL — semua dalam bentuk parfum spray.</p>
+        </div>
+        <div class="fact-row">
+          <div class="fact-label">Masa Simpan</div>
+          <p>12 bulan sejak tanggal produksi, dengan penyimpanan yang sesuai.</p>
+        </div>
+        <div class="fact-row">
+          <div class="fact-label">Penyimpanan</div>
+          <p>Suhu ruang, kering, terhindar dari sinar matahari langsung dan panas berlebih. Tutup rapat setelah dipakai.</p>
+        </div>
+        <div class="fact-row">
+          <div class="fact-label">Ketertelusuran</div>
+          <p>Setiap batch punya identitas sendiri — bisa ditelusuri dari formulasi sampai distribusi.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="produk">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Koleksi</span>
+      <h2>12 karakter aroma, masing-masing dengan identitasnya sendiri.</h2>
+      <p>Karakter aroma yang tercantum merupakan gambaran profil olfaktori secara umum, bukan daftar bahan baku atau formulasi.</p>
+    </div>
+    <div class="product-grid reveal">
+
+      <div class="product-card">
+        <div class="pc-top"><span class="pc-code">TP01</span><span class="pc-cat">Woody Leather</span></div>
+        <h3>Smoky Leather</h3>
+        <p class="desc">Perpaduan sitrus dan kulit yang berkarakter hangat, berasap, dan berlapis.</p>
+        <div class="notes"><span>Bergamot</span><span>Rosemary</span><span>Orris</span><span>Myrrh</span><span>Leather</span><span>Oud</span></div>
+      </div>
+
+      <div class="product-card">
+        <div class="pc-top"><span class="pc-code">TP02</span><span class="pc-cat">Resinous Woody</span></div>
+        <h3>Resinous Woody</h3>
+        <p class="desc">Profil gelap dan kering dengan dominasi resin, tembakau, dan kayu.</p>
+        <div class="notes"><span>Cannabis</span><span>Tobacco</span><span>Oud</span><span>Coffee</span><span>Resin</span></div>
+      </div>
+
+      <div class="product-card">
+        <div class="pc-top"><span class="pc-code">TP03</span><span class="pc-cat">Floral Oud</span></div>
+        <h3>Floral Vanilla</h3>
+        <p class="desc">Bunga dan oud berpadu lembut dengan vanilla yang hangat.</p>
+        <div class="notes"><span>Bulgarian Rose</span><span>Oud</span><span>Vanilla</span><span>Benzoin</span><span>Musk</span></div>
+      </div>
+
+      <div class="product-card">
+        <div class="pc-top"><span class="pc-code">TP04</span><span class="pc-cat">Spicy Woody</span></div>
+        <h3>Spicy Woody</h3>
+        <p class="desc">Rempah dan kayu berpadu kering, hangat, dan berlapis.</p>
+        <div class="notes"><span>Saffron</span><span>Nutmeg</span><span>Lavender</span><span>Oud</span><span>Ambergris</span></div>
+      </div>
+
+      <div class="product-card">
+        <div class="pc-top"><span class="pc-code">TP05</span><span class="pc-cat">Gourmand</span></div>
+        <h3>Dark Gourmand</h3>
+        <p class="desc">Kopi, karamel, dan rum bertemu kayu dalam nuansa roasted yang manis.</p>
+        <div class="notes"><span>Dark Rum</span><span>Coffee</span><span>Caramel</span><span>Sandalwood</span><span>Tobacco</span></div>
+      </div>
+
+      <div class="product-card">
+        <div class="pc-top"><span class="pc-code">TP06</span><span class="pc-cat">Spicy Gourmand</span></div>
+        <h3>Spiced Cognac</h3>
+        <p class="desc">Cognac dan rempah berpadu lembut dengan praline dan vanilla.</p>
+        <div class="notes"><span>Cognac</span><span>Cinnamon</span><span>Sandalwood</span><span>Praline</span><span>Vanilla</span></div>
+      </div>
+
+      <div class="product-card">
+        <div class="pc-top"><span class="pc-code">TP07</span><span class="pc-cat">Amber Vanilla</span></div>
+        <h3>Amber Vanilla</h3>
+        <p class="desc">Amber hangat berpadu lembut dengan vanilla dan sentuhan floral.</p>
+        <div class="notes"><span>Amber</span><span>Agarwood</span><span>Vanilla</span><span>Musk</span><span>Floral</span></div>
+      </div>
+
+      <div class="product-card">
+        <div class="pc-top"><span class="pc-code">TP08</span><span class="pc-cat">Sweet Gourmand</span></div>
+        <h3>Sweet Caramel</h3>
+        <p class="desc">Oud dan rempah manis menciptakan kesan creamy yang hangat.</p>
+        <div class="notes"><span>Oud</span><span>Sweet Spices</span><span>Vanilla</span><span>Amber</span><span>Musk</span></div>
+      </div>
+
+      <div class="product-card">
+        <div class="pc-top"><span class="pc-code">TP09</span><span class="pc-cat">Coffee Spicy</span></div>
+        <h3>Spicy Coffee</h3>
+        <p class="desc">Kopi dan kapulaga berpadu kaya dengan sentuhan rempah hangat.</p>
+        <div class="notes"><span>Coffee</span><span>Cardamom</span><span>Oud</span><span>Amber</span><span>Vanilla</span></div>
+      </div>
+
+      <div class="product-card">
+        <div class="pc-top"><span class="pc-code">TP10</span><span class="pc-cat">Aromatic Fruity</span></div>
+        <h3>Aromatic Fruity</h3>
+        <p class="desc">Buah, bunga, dan kayu berpadu segar serta seimbang.</p>
+        <div class="notes"><span>Agarwood</span><span>Peach</span><span>Rose</span><span>Sandalwood</span><span>Musk</span></div>
+      </div>
+
+      <div class="product-card">
+        <div class="pc-top"><span class="pc-code">TP11</span><span class="pc-cat">Warm Amber</span></div>
+        <h3>Warm Amber</h3>
+        <p class="desc">Rempah hangat dan amber berpadu lembut dengan sentuhan kayu.</p>
+        <div class="notes"><span>Warm Spices</span><span>Vanilla</span><span>Amber</span><span>Musk</span><span>Sandalwood</span></div>
+      </div>
+
+      <div class="product-card">
+        <div class="pc-top"><span class="pc-code">TP12</span><span class="pc-cat">Floral Musk</span></div>
+        <h3>Floral Musk</h3>
+        <p class="desc">Mawar dan musk berpadu hangat dengan kayu dan aged oud.</p>
+        <div class="notes"><span>Taif Rose</span><span>Musk</span><span>Sandalwood</span><span>Aged Oud</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer id="kontak">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-line">TePi est 2017</div>
+        <p>Rumah produksi parfum artisanal dari Pontianak, Kalimantan Barat. Diracik mandiri, diproduksi berbasis batch, dijaga konsistensinya sejak 2017.</p>
+      </div>
+      <div>
+        <h4>Hubungi Kami</h4>
+        <ul>
+          <li><a href="https://wa.me/6282122692668" target="_blank" rel="noopener">WhatsApp +62 821-2269-2668</a></li>
+          <li><a href="https://instagram.com/tepiest2017" target="_blank" rel="noopener">Instagram @tepiest2017</a></li>
+          <li><a href="mailto:tepiest2017@gmail.com">tepiest2017@gmail.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Lokasi</h4>
+        <ul>
+          <li style="color:#B8B5AC;">Pontianak, Kalimantan Barat, Indonesia</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TePi est 2017. Seluruh hak cipta dilindungi.</span>
+      <span>Rumah Harum — sejak 2017</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
